@@ -1,0 +1,934 @@
+---
+title: "Multivariate Analysis Questions and Answers"
+output:
+  html_document:
+    css: styles.css
+    mathjax: local
+    self_contained: false
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    numbered_sections: true
+---
+
+### Question 1
+
+a.  Find the symmetric matrix belonging to each of the following quadratic polynomials and determine if the first two matrix is positive semi-definite or not.
+
+$$
+i. \quad f(x_1, x_2, x_3) = 2x_1^2 + 4x_2^2 + 12x_2x_3 + 9x_3^2 \\
+ii. \quad f(x_1, x_2, x_3) = 2x_1^2 - 2x_2^2 + 4x_3^3 + 12x_2x_3 + 8x_1x_2  \\
+iii. \quad f(x,y,z) = 2x^2 - 8xy +y + 6xz +14yz^2 + 5z^2 \\
+iv. \quad f(x,y,z) = xy + y^2 + 6xz + z^2 \\
+v. \quad f(x, y) = 4x^2 - 6xy + 7y^2
+$$
+
+### Solution
+The standard quadratic form with 3 variables is given as: 
+$$
+Q(x) = \begin{pmatrix}
+x_1 & x_2 & x_3
+\end{pmatrix}\begin{pmatrix}
+a_{1} & a_{12} & a_{13} \\
+a_{21} & a_{2} & a_{23} \\ 
+a_{31} & a_{32} & a_{3} \\ 
+\end{pmatrix}\begin{pmatrix}
+x_{1} \\
+x_{2}\\ 
+x_{3}\\ 
+\end{pmatrix} \\
+= a_1x_1^2 + a_2x_2^2 + a_3x_3^2 + a_{21}x_{21}^2 + a_{21}x_{21}^2 + a_{31}x_{31}^2 + a_{13}x_{13}^2 + a_{23}x_{23}^2 + a_{32}x_{32}^2 \\
+\text{Recall that in a symmetric matrix: } \quad ij = ji \\
+\therefore Q(x) = a_1x_1^2 + a_2x_2^2 + a_3x_3^2 + 2a_{12}x_{12}^2 + 2a_{13}x_{13}^2 + a_{23}x_{23}^2 \qquad \qquad (1)
+$$
+i . $f(x_1, x_2, x_3) = 2x_1^2 + 4x_2^2 + 12x_2x_3 + 9x_3^2$
+$$
+    a_1x_1^2 = 2x_1^2 \Rightarrow a_1 = 2\\
+    a_2x_2^2 = 4x_2^2 \Rightarrow a_2 = 4\\
+a_3x_3^3 = 9x_3^2 \Rightarrow a_3 = 9 \\
+2a_{23}x_1x_2 = 12x_1x_2 \Rightarrow a_{23} = \frac{12}{6} = 6 \\
+\therefore \text{The symmetric matrix is given by;} \\
+\begin{pmatrix}
+    a_1 & a_{12} & a_{13} \\
+    a_{21} & a_{2} & a_{23} \\
+    a_{31} & a_{32} & a_{3}
+    \end{pmatrix} =
+    \begin{pmatrix} 
+    2 & 0 & 0 \\
+    0 & 4 & 6 \\
+    0 & 6 & 9
+    \end{pmatrix} \\
+    |\Sigma_{1\times 1|} = |2| > 0 \\
+    |\Sigma_{2\times 2|} = \begin{vmatrix}
+    2 & 0 \\
+    0 & 4
+    \end{vmatrix}= 8 > 0 \\
+    |\Sigma_{3\times 3|} = \begin{vmatrix}
+    2 & 0 & 0 \\
+    0 & 4 & 6  \\
+    0 & 6 & 9 
+    \end{vmatrix}= 0 \\
+    \Rightarrow \text{The matrix is positive semi-definite because one of the principal minors} \geq 0
+$$
+
+ii. $f(x_1, x_2, x_3) = 2x_1^2 - 2x_2^2 + 4x_2^3  + 12x_2x_3 - 8x_1x_2$
+
+Comparing with the standard $Q(x)$ form in (1);
+
+We see that; 
+$$
+    a_1x_1^2 = 2x_1^2 \Rightarrow a_1 = 2\\
+    a_2x_2^2 = -2x_2^2 \Rightarrow a_2 = -2\\
+a_3x_3^3 = 4x_3^2 \Rightarrow a_3 = 4 \\
+2a_{23}x_2x_3 = 12x_2x_3 \Rightarrow a_{23} = 6\\
+2a_{12}x_1x_2 = 8x_1x_2 \Rightarrow a_{12} = 4 \\
+\therefore \text{The symmetric matrix is given by;} \\
+ \begin{pmatrix}
+    a_1 & a_{12} & a_{13} \\
+    a_{21} & a_{2} & a_{23} \\
+    a_{31} & a_{32} & a_{3}
+    \end{pmatrix} =
+    \begin{pmatrix} 
+    2 & 4 & 0 \\
+    4 & -2 & 6 \\
+    0 & 6 & 4
+    \end{pmatrix} \\
+    |\Sigma_{1\times 1|} = |2| > 0 \\
+    |\Sigma_{2\times 2|} = \begin{vmatrix}
+    2 & 4 \\
+    4 & -2
+    \end{vmatrix}= 8 > 0 \\
+    |\Sigma_{3\times 3|} = \begin{vmatrix}
+    2 & 4 & 0 \\
+    4 & -2 & 6  \\
+    0 & 6 & 4 
+    \end{vmatrix}= -152 \not> 0 \\
+    \Rightarrow \text{The matrix is neither positive semi-definite nor positive definite}
+$$
+iii. $f(x, y, z) = 2x_1^2 - 8xy + y^2  - 16xz + 14yz + 5z^2$
+
+Comparing the above equation with $Q(x)$ form in (1);
+
+Note that in this case $[x_2 = y, x_3 = 2]$ 
+$$
+a_1x_1^2 = 2x_1^2 \Rightarrow a_1 = 2 \\
+a_2y^2 = y^2 \Rightarrow a_2 = 1 \\
+a_3z^3 = 5z^2 \Rightarrow a_3 = 5 \\
+2a_{13}xz = -16xz \Rightarrow a_{13} = \frac{-16}{2} = -8 \\
+2a_{23}yz = 14yz \Rightarrow a_{23} = 7 \\ 
+2a_{12}xy = -8zxy \Rightarrow a_{12} = -4 \\
+\therefore \text{The symmetric matrix is given by;} \\
+\begin{pmatrix}
+a_1 & a_{12} & a_{13} \\
+a_{21} & a_{2} & a_{23} \\
+a_{31} & a_{32} & a_{3}
+\end{pmatrix} =
+\begin{pmatrix} 
+2 & -4 & -8 \\
+-4 & 1 & 7 \\
+-8 & 7 & 5
+\end{pmatrix}  \\
+$$ 
+iv. $f(x, y, z) = xy + y^2 + 6xz + z^2$ 
+$$
+a_2y^2 = y^2 \Rightarrow a_1 = 1 \\
+a_3z^3 = z^2 \Rightarrow a_3 = 1 \\
+2a_{12}xy = xy \Rightarrow a_{1} = \frac{1}{2}\\
+2a_{13}xz = 6xz \Rightarrow a_{13} = 3 \\
+\therefore \text{The symmetric matrix is given by;} \\
+\begin{pmatrix}
+a_1 & a_{12} & a_{13} \\
+a_{21} & a_{2} & a_{23} \\
+a_{31} & a_{32} & a_{3}
+\end{pmatrix} =
+\begin{pmatrix} 
+0 & \frac{1}{2} & 3 \\
+\frac{1}{2} & 1 & 0 \\
+3 & 0 & 1
+\end{pmatrix}  \\
+$$
+
+v.  $f(x, y) = 4x^2 + -6xy + -7y^2$ 
+$$
+a_1x^2 = 4x^2 \Rightarrow a_1 = 4 \\
+2a_{12}xy = -6xy \Rightarrow a_{12} = \frac{-6}{2} = 3\\
+a_{2}y^2 = -7y^2 \Rightarrow a_{2} = -7 \\
+\therefore \text{The symmetric matrix is given by;} \\
+\begin{pmatrix}
+    a_1 & a_{12} \\
+    a_{21} & a_{2} \\
+    \end{pmatrix}=
+    \begin{pmatrix} 
+    4 & -3 \\
+    -3 & -7
+    \end{pmatrix} 
+$$
+
+------------------------------------------------------------------------
+
+### Question 2
+
+a.  Find the eigenvalues and eigenvectors, given the covariace matrix as: $\Sigma = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$
+
+b.  Measures of the rate of glucose metabolism were obtained by position emission tomography (PFT) in $N=6$ normal subjects. The rates in the left and right brain stems had these values.
+
+|               |     |     |     |     |     |     |
+|---------------|-----|-----|-----|-----|-----|-----|
+| Left $(X_1)$  | 5.8 | 5.7 | 6.1 | 5.3 | 6.7 | 6.8 |
+| Right $(X_2)$ | 5.0 | 5.1 | 4.9 | 5.2 | 5.6 | 5.7 |
+
+i.  Construct a scatter plots of the data between the Left and Right brain stems
+ii. Determine the sign of the sample covariance $S_{12}$ from the scatter plot.
+iii. Compute the sample mean. $\bar{X}_1$ and $\bar{X}_2$, sample variances, sample covariance co-efficient $S_{12}$, sample correlation co-efficient $r_{12}$ and form the covariance and correlation matrix.
+iv. Interpret these quantities of $r_{12}$
+
+### Solution
+i. 
+```{r, echo = FALSE, fig.height = 4, fig.align="center", fig.width=6} 
+x_1 <- c(5.8, 5.7, 6.1, 5.3, 6.7, 6.8)
+x_2 <- c(5.0, 5.1, 4.9, 5.2, 5.6, 5.7)
+
+
+plot(x_1, x_2, 
+     xlab = "Right brainstem", 
+     ylab = "Left brainstem",
+     xlim = c(1, 7), 
+     ylim = c(1, 7), 
+     pch = 19, 
+     bty = "l", 
+     tcl = 0.4,
+     main = "Scatter Plot between Left and Right Brainstems", 
+     las =3, 
+     cex = 1.5)
+
+model <- lm(x_2 ~ x_1)
+# Add grid for better visualization
+grid()
+abline(model, h=0, col="blue", lwd=2)
+```
+ii. From the Scatter plot above we can see that the sign of the sample covariance is positive $(+)$
+
+iii. To find the eigen values:
+
+**Method 1**
+
+The characteristics equation can be given as;
+
+$\lambda^2 - \lambda s_1 + s_2 = 0$
+
+Note: for $2\times2$ matrices
+
+where $s_1=$ trace of matrix and $s_2=$ determinant of matrix
+
+$$
+s_1 = 2+2 = 4 \\
+s_2 = 4-1 = 3 \\
+\lambda^2 - 4\lambda+ 3 = 0 \\
+\text{Using the general formula: } \quad x= \frac{-b\pm\sqrt{b^2 - 4ac}}{2a} \\
+\Rightarrow \lambda = \frac{-(-4)\pm\sqrt{(-4)^2 - 4(1)(3)}}{2(1)} \\
+\lambda = \frac{4\pm\sqrt{16 - 12}}{2} \\
+\lambda = \frac{4\pm 2}{2} \\
+\lambda = \frac{4+2}{2} = 3 \quad ; \quad \lambda =\frac{4-2}{2} = 1\\
+\boxed{
+\lambda = 3 \quad ; \quad \lambda  = 1
+}
+$$ 
+
+**Method 2** (Most Common)
+
+The characteristic equation is given by $|A-\lambda I|= 0$
+
+where $A=$ Covariance matrix, $\lambda=$ Eigen value and $I =$ Identity matrix
+
+$$
+|A-\lambda I|= \begin{vmatrix}
+\begin{pmatrix}
+2&1 \\
+1&2
+\end{pmatrix}-\begin{pmatrix}
+\lambda & 0 \\
+0 & \lambda
+\end{pmatrix}
+\end{vmatrix} \\ =
+\begin{vmatrix}
+2-\lambda & 1\\
+1 & 2-\lambda
+\end{vmatrix}\\
+\Rightarrow (2 - \lambda^2) - 1 =0 \\
+\Rightarrow 4 - 4\lambda + \lambda^2 = 0 \\
+\Rightarrow \lambda^2 - 4\lambda + 3 = 0 \\
+\Rightarrow (\lambda- 3) (\lambda - 1) = 0 \\
+\Rightarrow \lambda = 3 \quad or \quad \lambda = 1
+$$ 
+
+An eigen vector is a vector, X that satisfies the expression $(A-\lambda I)X)= 0$
+
+Now, we find the eigen vector corresponding to each eigen value
+
+when $\lambda = 1$; 
+$$
+(A-\lambda I)X)= 0 \\
+\Rightarrow \left[ \begin{pmatrix}
+2 & 1 \\
+1 & 2
+\end{pmatrix}- \begin{pmatrix}
+1 & 0\\
+0 & 1
+\end{pmatrix}
+\right] \begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = 0 \\ \begin{pmatrix}
+1 & 0\\
+0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = 0 \\
+\text{Using row reduction;}\\
+(R_1 - R_2) \\
+\Rightarrow \begin{pmatrix}
+1 & 0\\
+0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = \begin{pmatrix}
+0 \\
+0
+\end{pmatrix}\\
+\Rightarrow x_1 + x_2 = 0\\
+\Rightarrow x_1 = -x_2 = k \quad \text{(k is a real number)} \\
+\Rightarrow x_1 = k, -x_2 = k \\
+\boxed{
+\therefore \text{the eigen vector is given by:} \quad X = (k, -k)^T } \\
+\text{when } k = 1 \\
+X = (1, -1)^T
+$$ 
+when $\lambda = 3$;
+$$
+(A-\lambda I)X)= 0 \\
+\Rightarrow \left[ \begin{pmatrix}
+2 & 1 \\
+1 & 2
+\end{pmatrix}- \begin{pmatrix}
+3 & 0\\
+0 & 3
+\end{pmatrix}
+\right] \begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = 0 \\ \begin{pmatrix}
+-1 & 1\\
+1 & -1
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = 0 \\
+\text{Using row reduction;}\\
+(R_1 + R_2) \\
+\Rightarrow \begin{pmatrix}
+-1 & 1\\
+0 & 0
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\
+x_2
+\end{pmatrix} = \begin{pmatrix}
+0 \\
+0
+\end{pmatrix}\\
+\Rightarrow -x_1 + x_2 = 0\\
+\Rightarrow -x_1 = -x_2 = k \quad \text{(k is a real number)} \\
+\Rightarrow x_1 = k, x_2 = k \\
+\boxed{
+\therefore \text{the eigen vector is given by:} \quad X = (k, k)^T} \\
+\text{when } k = 2 \\
+X = (2, 2)^T
+$$ 
+
+iii. Sample mean $\bar{X_1}$, and $\bar{X_2}$ can be calculated using the formula: 
+$$
+\frac{1}{n}X^T j; \quad\text{where } X\in \Re ^{n\times m} \text{ and } j \in \Re^{n\times 1} \\
+X = \begin{pmatrix}
+5.8 & 5.6 \\
+5.7 & 5.1 \\
+6.1 & 4.9 \\
+5.3 & 5.2 \\
+6.7 & 5.6 \\
+6.8 & 5.7 
+\end{pmatrix} \\
+\Rightarrow \frac{1}{n}X^T = \frac{1}{6}\begin{pmatrix}
+5.8 & 5.7 & 6.1 & 5.3 & 6.7 & 6.8 \\
+5.6 & 5.1 & 4.9 & 5.2 & 5.6 & 5.7
+\end{pmatrix}\begin{pmatrix}
+1\\
+1\\
+1\\
+1\\
+1\\
+1 
+\end{pmatrix} \\
+\Rightarrow \bar{X}  = \frac{1}{6}\begin{pmatrix}
+5.8 + 5.7 + 6.1 + 5.3 + 6.7 + 6.8 \\
+5.6 + 5.1 + 4.9 + 5.2 + 5.6 + 5.7
+\end{pmatrix} \\ 
+\Rightarrow \bar{X}  = \frac{1}{6}\begin{pmatrix}
+36.2 \\
+29.1
+\end{pmatrix} = \begin{pmatrix} 
+6.03 \\
+4.85
+\end{pmatrix}\\
+\therefore \bar{X_1} = 6.03 ;\quad \bar{X_2} = 4.85
+$$
+
+|  |  |  |  |  |  |  |
+|-----------|---------|----------|---------|---------|-----------|----------------|
+| $X_1$ | $X_2$ | $(X_1 - \bar{X_2})$ | $(X_{2i} - \bar{X_1})$ | $(X_{1i} - \bar{X_1})^2$ | $(X_{2i} - \bar{X_2})^2$ | $(X_1 - \bar{X_{1i}})(X_1 - \bar{X_{2i}})$ |
+| 5.8 | 5.6 | -0.267 | 0.25 | 0.071 | 0.0625 | -0.067 |
+| 5.7 | 5.1 | -0.367 | -0.265 | 0.013 | 0.0625 | 0.0917 |
+| 5.1 | 4.9 | 0.093 | -0.45 | 0.001 | 0.2025 | -0.015 |
+| 5.3 | 5.2 | -0.767 | -0.15 | 0.587 | 0.0225 | 0.115 |
+| 6.7 | 5.6 | -0.633 | 0.25 | 0.401 | 0.0625 | 0.158 |
+| 6.8 | 5.7 | 0.77 | 0.35 | 0.537 | 0.1225 | 0.257 |
+| $\sum$ |  |  |  | 1.73 | 0.35 | 0.54 |
+
+: Computation Table
+
+$$ 
+Cov(X_1, X_1) = \frac{\sum (x_1 - \bar{x_1})}{n-1} = \frac{1.73}{5}= 0.346 \\
+Cov(X_2, X_2) = \frac{\sum (x_2 - \bar{x_2})}{n-1} = \frac{0.535}{5}= 0.107 \\
+Cov(X_1, X_2) = \frac{\sum (x_1 - \bar{x_1})\sum (x_2 - \bar{x_2})}{n-1} = \frac{0.54}{5}= 0.108 \\
+S_{12} = \begin{pmatrix}
+0.0346 & 0.108 \\
+0.108 & 0.107
+\end{pmatrix}
+$$
+
+Recall that the variance of the random variables is simply the diagonals of the covariance matrix;
+$$
+\therefore Var(X_1) = 0.346 , \quad Var(X_2) = 0.107 \\
+r_{12} = D^{-1} S_{12} D^{-1} \\
+where \quad D = (0.346, 0.107) \quad (\text{diagonals of }S_{12}) \\
+D^{-1} = \begin{pmatrix}
+\frac{1}{\sqrt{0.346}} & 0 \\
+0 & \frac{1}{\sqrt{0.107}}
+\end{pmatrix}  \\
+\Rightarrow r_{12} =  \begin{pmatrix}
+\frac{1}{\sqrt{0.346}} & 0 \\
+0 & \frac{1}{\sqrt{0.107}}
+\end{pmatrix}  \begin{pmatrix}
+0.0346 & 0.108 \\
+0.108 & 0.107
+\end{pmatrix} \begin{pmatrix}
+\frac{1}{\sqrt{0.346}} & 0 \\
+0 & \frac{1}{\sqrt{0.107}}
+\end{pmatrix} \\
+r_{12} = \begin{pmatrix}
+1 & 0.56 \\
+0.56 & 1
+\end{pmatrix}
+$$
+
+Interpretation: There is a moderately positive correlation between the rates of glucose metabolism in the right brainstems and in left brainstems
+
+------------------------------------------------------------------------
+
+### Question 3
+
+Given the trivariate $X_1 =$ Weight, $X_2 =$ Height, $X_1=$ Lowest measurement of random sample size of babies measurement
+
+|       |       |       |
+|:-----:|:-----:|:-----:|
+| $X_1$ | $X_2$ | $X_3$ |
+|  5.1  |  5.0  |  2.8  |
+|  5.5  |  5.1  |  2.7  |
+|  5.4  |  4.9  |  2.8  |
+|  5.3  |  4.9  |  2.8  |
+|  6.0  |  5.2  |  3.1  |
+
+i.  Compute the sample means vector $\bar{X}$, the sample variances and sample covariance coefficent $S$ matrix, then the, sample correlation co-efficient matrix $r$
+ii. Interpret these quantities of $r$
+
+------------------------------------------------------------------------
+
+### Solution
+Formulate the computation table and confirm the values below:
+$$
+Cov(X_1, X_1) = \frac{\sum (x_1 - \bar{x_1})^2}{n-1} = \frac{0.452}{4}= 0.113 \\
+Cov(X_1, X_2) = \frac{\sum (x_1 - \bar{x_1}) (x_2 - \bar{x_2})}{n-1}= 0.107 \\
+Cov(X_1, X_3) = \frac{\sum (x_1 - \bar{x_1})\sum (x_3 - \bar{x_3})}{n-1} = \frac{0.54}{5}= 0.108 \\
+Cov(X_2, X_1) = 0.0335 \\
+Cov(X_2, X_2) = 0.017 \\
+Cov(X_2, X_3) = 0.0055\\
+Cov(X_3, X_1) = 0.0315\\
+Cov(X_3, X_2) = 0.0055\\
+Cov(X_3, X_3) = 0.0270\\
+$$
+The covariance matrix is given as: 
+$$
+S_{12} = \begin{pmatrix}
+0.1130 & 0.0335 & 0.0315 \\
+0.0335 & 0.0170 & 0.0055 \\
+0.0315 & 0.0055 & 0.0270 \\
+\end{pmatrix}
+$$
+
+$$
+r_{12} = D^{-1} S_{12} D^{-1} \\
+D^{-1} = \begin{pmatrix}
+\frac{1}{\sqrt{0.1130}} & 0 & 0\\
+0 & \frac{1}{\sqrt{0.0170}} & 0\\
+0 & 0 & \frac{1}{\sqrt{0.0270}}
+\end{pmatrix}  \\
+\Rightarrow r_{12} =  \begin{pmatrix}
+\frac{1}{\sqrt{0.1130}} & 0 & 0\\
+0 & \frac{1}{\sqrt{0.0170}} & 0\\
+0 & 0 & \frac{1}{\sqrt{0.0270}}
+\end{pmatrix} \begin{pmatrix}
+0.1130 & 0.0335 & 0.0315 \\
+0.0335 & 0.0170 & 0.0055 \\
+0.0315 & 0.0055 & 0.0270 \\
+\end{pmatrix} \begin{pmatrix}
+\frac{1}{\sqrt{0.1130}} & 0 & 0\\
+0 & \frac{1}{\sqrt{0.0170}} & 0\\
+0 & 0 & \frac{1}{\sqrt{0.0270}}
+\end{pmatrix} \\
+r_{12} = \begin{pmatrix}
+1 & 0.764 & 0.57 \\
+0.764 & 1 & 0.2567\\
+0.57 & 0.2567 & 1
+\end{pmatrix}
+$$
+**Interpretation**: There is a strong positive correlation between weights $(X_1)$ and heights $(X_2)$ of the babies, there is a weak positive correlation between the heights $(X_2)$ of the babies and the Lowest $(X_3)$ and a moderate positive correlation exists between the Weight of the babies $(X_1)$ and Lowest $(X_3)$
+
+### Question 4
+a.  Prove that if $X \sim N(\mu, \sigma)$ and $C$ is $q \times p$ constant matrix, and $Y_{p \times 1} = C_{q \times p} X_{p \times 1}$ be a linear transformation from p random variables to q random variables, then:
+
+$i. \mu_y = C\mu_x \\$
+$ii. \Sigma_y = Disp(\Sigma) = C\Sigma_yC^T$
+
+
+
+### Solution
+4. Given that $X_p\sim N(\mu, \Sigma) \in \Re^{q\times p}$ 
+
+Since $X\sim N(\mu, \Sigma) \Rightarrow CX \sim  N(\mu, \Sigma) \quad \text{Since}\in \Re^{q\times p}$
+i. $\mu_y = C\mu_x$
+
+We have that:
+$$
+Y = CX
+E[Y] = E[CX] \\
+\mu_x = CE[X] \\
+\boxed{
+\mu_y = C\mu_x
+}
+$$
+ii. $\Sigma_y = Disp(\Sigma) = C\Sigma_yC^T$
+
+Given that
+$$
+X \sim N(\mu, \Sigma)\\
+\Sigma_y = E[(Y-E[Y])(Y-E[Y])^T] \quad  (\text{because } YY=YY^T) \\
+Y =CX \\
+\Rightarrow \Sigma_y = E[(CX-E[CX])(CX-E[CX])^T] \\
+=E[C(X-E[X])E[(X-E[CX])^TC^T]\\
+=CE[(X-E[X])E[(X-E[X])^T]C^T\\
+\text{Recall that: } \Sigma = E[(X-E[X])(X-E[X])^T]\\\
+\Sigma = C \Sigma C^T \\
+$$
+We conclude that: $\Sigma_y = Disp(\Sigma) = C\Sigma C^T$
+
+
+
+------------------------------------------------------------------------
+
+### Question 5
+
+a.  Given $X^T = (X_1, X_2, X_3, X_4)$ with means vector $\mu_x^T = (3,1,2,4)$ and 
+$$
+    \Sigma = \begin{pmatrix}
+    2 & 5 & 3 & 2 \\
+    5 & -2 & 1 & 0 \\
+    3 & 1 & 9 & -1 \\
+    2 & 0 & -1 & 4 \\ 
+    \end{pmatrix} \quad \text{partitioned as follows} \quad 
+    X = \begin{pmatrix}
+    X_1 \\
+    X_2\\
+    \hline 
+    X_3\\
+    X_4
+    \end{pmatrix} = \begin{pmatrix}
+    X_1 \\
+    \hline 
+    X_2
+    \end{pmatrix}
+$$
+
+Let $A = (2, 1)$, $B = \begin{pmatrix} 3 & -1 \\ -1 & 3 \\ \end{pmatrix}$ and consider the linear $AX_1$ and $BX_2$. Find 
+$$
+i. E(AX_1) \quad ii.E(BX_2) \quad iii. Disp(AX_1) \quad  iv. Disp(BX_2) \quad v. Cov(AX_1,BX_2)
+$$
+
+b.  Suppose $\Sigma = \begin{pmatrix} 9 & 1 & -2 \\ 1 & 16 & 6 \\ -2 & 6 & 25 \end{pmatrix}$, obtain $D \lgroup \frac{1}{\sigma_1} \rgroup \quad \text{and} \quad \rho$
+
+### Solution
+Given
+$$
+\mu_x^T = \begin{pmatrix} 3 & 1 & 2 & 4 \end{pmatrix} \\
+\Rightarrow \mu_x = \begin{pmatrix} 3 \\ 1 \\ 2 \\ 4 \end{pmatrix} = \begin{pmatrix}
+x_1 \\
+x_2 \\
+\hline
+x_3 \\
+x_4
+\end{pmatrix} = \begin{pmatrix}
+X_1 \\
+\hline
+X_2
+\end{pmatrix}
+$$
+$$
+i. \quad E[AX_1] = A(E[X_1]) \\
+= \begin{pmatrix} 2& 1\end{pmatrix} \begin{pmatrix}
+3 \\
+1
+\end{pmatrix} = 7
+$$
+
+$$
+ii. \quad E[BX_2] = B(E[X_2]) \\
+= \begin{pmatrix} 3 & -1  \\ 
+-1 & 3
+\end{pmatrix} \begin{pmatrix}
+2 \\
+4
+\end{pmatrix} \\ = \begin{pmatrix}
+2 \\
+10
+\end{pmatrix}
+$$
+
+$$
+iii. \quad Disp(AX_1) = ADisp(X_1)A^T \\
+\begin{pmatrix} 2& 1\end{pmatrix} \begin{pmatrix}
+2 & 5 \\
+5 & -3
+\end{pmatrix} \begin{pmatrix} 2 \\ 1\end{pmatrix} = 25
+$$
+
+$$
+iv. \quad Disp(BX_2) = BDisp(X_2)B^T \\
+= \begin{pmatrix} 3 & -1  \\ 
+-1 & 3
+\end{pmatrix} \begin{pmatrix}
+9 & -1 \\
+-1 & 4
+\end{pmatrix}
+\begin{pmatrix} 3 & -1  \\ 
+-1 & 3
+\end{pmatrix} \\
+=\begin{pmatrix} 91 & -49  \\ 
+-49 & 51
+\end{pmatrix}
+$$
+
+$$
+v. \quad Cov(AX_1, BX_2) = ACov(X_1, X_2)B^T \\
+= \begin{pmatrix} 2& 1\end{pmatrix} \begin{pmatrix}
+3 & 2 \\
+1 & 0
+\end{pmatrix}\begin{pmatrix}
+3 & -1 \\
+-1 & 3
+\end{pmatrix} \\
+= \begin{pmatrix} 17 & 5\end{pmatrix}
+$$
+b.Partitioning $\Sigma$. We get:
+$$
+\Sigma = \left(\begin{array}{cc|cc}
+    2 & 5 & 3 & 2 \\
+    5 & -2 & 1 & 0 \\
+    \hline
+    3 & 1 & 9 & -1 \\
+    2 & 0 & -1 & 4 \\ 
+\end{array} \right) \\
+Disp \text{ stands for Dispansion} = \text{diagonals} \\
+Disp(X_1) = \begin{pmatrix}
+2 & 5 \\
+5 & -2
+\end{pmatrix} \\
+Disp(X_2) = \begin{pmatrix}
+9 & -1 \\
+-1 & 4 \end{pmatrix}
+$$
+
+
+$$
+D\left( \frac{1}{\sigma}\right) = \begin{pmatrix} 
+\frac{1}{\sigma^2} &0 &0 \\
+0 &\frac{1}{\sigma^2} &0  \\
+0 &0 &\frac{1}{\sigma^2} 
+\end{pmatrix} \\
+\sigma^2_1 =9 \quad \sigma^2_2=16 \quad \sigma^2_3=25 \\
+\Rightarrow \sigma_1=3 \quad \sigma_2=4 \quad \sigma_3=5 \\
+\Rightarrow D\left( \frac{1}{\sigma}\right) = \begin{pmatrix} 
+\frac{1}{3} &0 &0 \\
+0 &\frac{1}{4} &0  \\
+0 &0 &\frac{1}{5} 
+\end{pmatrix} \\
+\rho = D\left( \frac{1}{\sigma}\right) \Sigma D\left( \frac{1}{\sigma}\right) \\
+\rho = \begin{pmatrix} 
+\frac{1}{\sigma} &0 &0 \\
+0 &\frac{1}{\sigma} &0  \\
+0 &0 &\frac{1}{\sigma} 
+\end{pmatrix} \begin{pmatrix} 
+9 & 1 & -2 \\
+1 & 16 & 6 \\
+-2 & 6 & 25 \end{pmatrix}
+\begin{pmatrix} 
+\frac{1}{\sigma} &0 &0 \\
+0 &\frac{1}{\sigma} &0  \\
+0 &0 &\frac{1}{\sigma} 
+\end{pmatrix} \\
+\rho = \begin{pmatrix}
+1 & 0.083 & -0.133 \\
+0.083 & 1 & -0.133 \\
+-0.133 & 0.083 & 1 
+\end{pmatrix}
+$$
+
+
+------------------------------------------------------------------------
+
+### Question 6
+
+a.  If $x_1 \sim N(\mu, \Sigma)$ and $x_2 \sim N(\mu_2, \Sigma)$ are independent random variables. Prove that the bivariate normal distribution is given as: 
+$$
+    f(x_1, x_2) = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{(1-\rho^2)}} 
+    e^{-\frac{1}{2}\left[ \left( \frac{x_1 - \mu_1}{\sigma_1} \right)^2 -
+    2\rho \left( \frac{x_1 - \mu_1}{\sigma_1} \right) 
+    \left( \frac{x_2 - \mu_2}{\sigma_2} \right) + 
+    \left( \frac{x_2 - \mu_2}{\sigma_2} \right)^2
+    \right]}
+$$
+
+
+### Solution
+In a standard bivariate normal Distribution 
+
+$X = Z_1, X_2= \rho Z_1 + \sqrt{1-\rho ^2} Z_2$
+
+Means of $X_1$ and $X_2$ are $0$ as $Z_1, Z_2 \sim N(0, 1)$
+
+Given two jointly normal random variables; $X_1, X_2$ such that
+
+$X_1 \sim N(\mu, \sigma^2), X_2 \sim N(\mu_2, \sigma_2)$ and $\rho X_1, X_2) = \rho$
+We define two independents $N(0, 1)$ random variables; $Z_1$ and $Z_2$
+
+$$
+\Rightarrow X_1 = \sigma_1z_1 + \mu_1 \qquad \left(\text{from } Z_1 = \frac{x-\mu_1}{\sigma_1}\right)\\  
+X_2 = \sigma_2\rho z_2 + \sqrt{1-\rho^2Z_2}+ \mu_2 \\
+\text{Now, we marginal distributions of } X_1 \text{ and } X_2 \\
+X_1 = \sigma_xz_1 + \mu_x \\
+X_1  = \sigma_1 N(\mu_1, \sigma_1^2) \\
+X_2 = \sigma_2 [\rho Z_2 + \sqrt{1-\rho^2Z_2}]+\mu_2 \\
+X_2 = \sigma_2 \left[\rho N(0, 1) + \sqrt{1-\rho^2N(0, 1)}\right]+\mu_2 \\
+X_2 = \sigma_2 \left[\rho N(0, 1) + \sqrt{1-N(0, 1-\rho^2)}\right]+\mu_2 \\
+X_2 = \sigma_Y N(0, 1) + \mu_2 \\
+X_2 = \sigma_2 N(\mu_Y, \sigma_Y^2)
+$$
+From the values $X_1$ and $X_2$, the values of $Z_1$ and $Z_2$ can be derived as:
+$$
+Z_1 = \frac{X_1-\mu_1}{\sigma_1} \quad; \quad  Z_2=\frac{1}{\sqrt{1-\rho^2}} 
+\left[ \left( \frac{X_1 - \mu_1}{\sigma_1^2} \right) - \rho \left( \frac{X_2 - \mu_2}{\sigma_2^2}  \right)\right] \\
+\text{The Jacobian is derived as: } \\
+J = \begin{vmatrix}
+\frac{\delta Z_1}{\delta X_1} & \frac{\delta Z_1}{\delta X_2} \\
+\frac{\delta Z_2}{\delta X_1} & \frac{\delta Z_2}{\delta X_2}
+\end{vmatrix} = \frac{1}{\sqrt{1-\rho^2}\sigma_1\sigma_2}
+$$
+pdf of $X_1$ and $X_2$ is:
+$$
+f(x_1, x_2) = f(z_1, z_2)|J|  \\
+f(x_1, x_2)= \frac{1}{2\pi} \exp\left[ -\frac{1}{2}(z_1^2 + z_2^2)\right]\cdot \frac{1}{\sigma_1\sigma_2 \sqrt{1-\rho^2}} \\
+=\frac{1}{2\pi\sigma_1\sigma_2 \sqrt{1-\rho^2}}\exp\left[-\frac{q(x_1, x_2)}{2}\right] \\
+\text{where } q(x_1, x_2)=z_1^2 + z_2^2 \\
+q(x_1,x_2) = \left(\frac{x_1-\mu_1}{\sigma_1}\right)^2 + \left( \frac{1}{\sqrt{1-\rho^2}} 
+\left[ \left( \frac{x_1 - \mu_1}{\sigma_1^2} \right) - \rho \left( \frac{x_2 - \mu_2}{\sigma_2^2}  \right)\right] \right)^2 \\
+q(x_1,x_2) = \left(\frac{x_1-\mu_1}{\sigma_1}\right)^2 +  \frac{1}{(1-\rho^2)} 
+\left[ \left( \frac{x_1 - \mu_1}{\sigma_1^2} \right)^2 + - 2\rho \left( \frac{x_1 - \mu_1}{\sigma_1^2}  \right)\left( \frac{x_2 - \mu_2}{\sigma_2^2}  \right) + \rho^2 \left( \frac{x_2 - \mu_2}{\sigma_2^2}  \right)^2 \right] \\
+\text{By substituting the abbove expression into } f(x_1, x_2) \\
+\Rightarrow f(x_1, x_2) =\frac{1}{2\pi\sigma_1\sigma_2 \sqrt{1-\rho^2}}
+e^\left[ -\frac{1}{2(1-\rho^2)} 
+\left( \left( \frac{x_1 - \mu_1}{\sigma_1^2} \right)^2 + - 2\rho \left( \frac{x_1 - \mu_1}{\sigma_1^2}  \right)\left( \frac{x_2 - \mu_2}{\sigma_2^2}  \right) + \rho^2 \left( \frac{x_2 - \mu_2}{\sigma_2^2}  \right)^2 \right)
+\right] 
+$$
+
+
+
+------------------------------------------------------------------------
+
+### Question 7
+
+a.  The chromaticity specification for a color temperature of $4000K$ is $x=0.25$ and $y=0.27$. In $10$ color-matching trials one subject had mean chromaticity value $\bar{x} = 0.30$ and $\bar{y} = 0.28$ and sample covariance matrix is
+
+$$
+S = 10^-2 \begin{bmatrix}
+1.843 & 1.799 \\
+1.799 & 1.836
+\end{bmatrix}
+$$ 
+
+Test the null hypothesis that the observations came from the bivariate normal population with mean vector the $4000k$ standards.
+
+b.  In the experiment above two independent observers of another color density had these mean vector and covariance matrices for
+
+$$
+N_1 = N_2 = 10 \quad \text{observations,} \quad \bar{x_1} = [0.325, 0.315]^T \quad \text{and} \quad
+\bar{x_2} = [0.355, 0.375]^T
+$$
+
+$$
+S_1 = 10^{-2} \begin{bmatrix}
+2.64 & 3.18 \\
+3.18 & 11.42
+\end{bmatrix}
+\quad \text{and} \quad
+S_2 = 10^{-2} \begin{bmatrix}
+6.48 & 0.45 \\
+0.45 & 8.26
+\end{bmatrix}
+$$
+
+Test the null hypothesis that the population mean vectors of observes are same.
+
+### Solution
+a. Given 
+$$
+\bar{x} = 0.3, \bar{y} = 0.28 \\
+\text{let the mean vector be }\bar{X} \\
+\Rightarrow \bar{X} = \begin{pmatrix}
+0.3 \\
+0.28
+\end{pmatrix} \\
+S = 10^{-2} \begin{bmatrix}
+1.843 & 1.799 \\
+1.799 & 1.836
+\end{bmatrix}
+$$
+A bivariate normal population has it's mean vector $= 0$.
+Therefore the hypothesized mean vector $= \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+
+$H_0: \text{Observations come from a bivariate normal population}$
+$H_1: \text{Observations do not come from bivariate normal population}$
+
+Using the Hotelling's $T^2$ statistics;
+
+$T^2 = n(\bar{x}-\mu)'S^{-1} (\bar{x}-\mu)\sim F_{p, n-p, \alpha}$
+Where $n=$ number of observations (since we had 10 trials for $x$ and $y$, $n=10\times2 = 20$)
+$\bar{x} = \bar{X} = \begin{pmatrix}0.3 \\0.28\end{pmatrix}$
+$\mu =$ Hypothesized mean $= \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+$S =$ variance-covariance matrix 
+
+$$
+\therefore T^2 = \left[ \begin{pmatrix}
+0.3 \\
+0.28
+\end{pmatrix}^{'} \times 
+10^{-2} \begin{bmatrix}
+1.843 & 1.799 \\
+1.799 & 1.836
+\end{bmatrix}\times\begin{pmatrix}
+0.3 \\
+0.28
+\end{pmatrix}
+\right] \\
+T^2 = 5.073
+$$
+
+
+For small samples, the chi-square approximation for $T$ doesn't take into account variations due to estimating the $\Sigma$ with sample variance-covariance matrix $S$ 
+
+Better results are obtained by transforming $T^2$ using the F-statistic:
+$F = \frac{n-p}{n-1}T^2 \sim F_{p,n-p}$
+
+In this case:
+$$
+F = \frac{n-p}{n-1}T^2 \sim F_{p,n-p} \\
+F = \frac{20-2}{20-1}\times 5.073 \\
+F = 4.806 \\
+F_{tab} = F_{p, n-p, \alpha} = F_{2, 18, 0.05} = 3.55 \\
+$$
+
+Since $F > F_{tab}$, we reject the null hypothesis and conclude that the observations do not come from a bivariate normal distribution.
+
+b. $H_0:$ The population mean vectors of observations are the same
+  $H_1:$ The population mean vectors of observations are not the same
+$S_i = \frac{1}{n_i - 1}\sum_{j=1}^{n_i} (X_ij - \bar{X_i})^T(X_ij - \bar{X_i})$
+
+Under the assumption of homogenity of variance-covariance matrices, both $S_1$ and $S_2$ are estimators for 
+common variance-covariance matrices. A better estimator can be obtained by pooling the two estimates.
+$$
+S_p = \frac{(n_1 - 1)S_1 + (n_2 - 1)S_2}{n_1 + n_2 -1} \\
+\text{Hotelling's T statistic for two sample population mean is: } \\
+\Rightarrow T^2 = n(\bar{x_1}-\bar{x_2})'S_p\left(\frac{1}{n_1}+\frac{1}{n_2}\right) (\bar{x_1}-\bar{x_2}) \\
+F = \frac{n_1+n_2-p-1}{p(n_1 + n_2 - 2}T^2 \sim F_{p,n_1+n_2-p-1} \\
+\text{Where } n_1 = 10, n_2 = 10, p =2\\
+S_p = \frac{(n_1 - 1)S_1 + (n_2 - 1)S_2}{n_1 + n_2 -1} \\
+= \frac{(10-1)S_1+(10-1)S_2}{10+10-2} \\
+= \frac{9S_1+9S_2}{18} \\
+=\frac{1}{18}\left[ 
+9\begin{pmatrix}
+0.0264 & 0.0318 \\
+0.018 & 0.1142
+\end{pmatrix} + 
+9\begin{pmatrix}
+0.0648 & 0.0045 \\
+0.0045 & 0.0826
+\end{pmatrix}
+\right] \\
+= \begin{pmatrix}
+0.0456 & 0.01815 \\
+0.01815 & 0.0984
+\end{pmatrix} \\
+\begin{bmatrix} 
+S_p\left( \frac{1}{n_1}+\frac{1}{n_2}\right)
+\end{bmatrix}^{-1} = \begin{bmatrix} 
+118.337 & -21.827 \\
+-21.827 & 54.839
+\end{bmatrix} \\ (\bar{X_1}-\bar{X_2}) =\begin{pmatrix}
+0.325 \\
+0.315
+\end{pmatrix} - \begin{pmatrix}
+0.355 \\
+0.375
+\end{pmatrix} \\
+=\begin{pmatrix}
+-0.03 \\
+-0.06
+\end{pmatrix} \\ =
+\begin{pmatrix}
+-0.03 & -0.06\\
+\end{pmatrix}  \begin{pmatrix}
+0.0456 & 0.01815 \\
+0.01815 & 0.0984
+\end{pmatrix} \begin{pmatrix}
+-0.03 \\
+-0.06
+\end{pmatrix} \\
+T^2 = 0.00046\\
+F = \frac{n_1 + n_2-p-1}{p(n_1+n_2-2)}T^2 = \frac{10+10-2-2}{2(10+10-2)}T^2 \\
+F= 0.0002172 \times 0.0046 \\
+=0.000217 \\
+F_{tab} = F_{p, n_1+n_2-p-1} = F_{2, 17, 0.05} \\
+= 3.591
+$$
+
+Since $F<F_{tab}$, we fail to reject the null hypothesis that the population mean vectors are the same

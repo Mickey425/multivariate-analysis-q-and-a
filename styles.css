@@ -1,0 +1,457 @@
+
+
+/* ─── Pandoc / Highlight.js utility classes ─────────────────── */
+code { white-space: pre-wrap; }
+span.smallcaps { font-variant: small-caps; }
+span.underline { text-decoration: underline; }
+div.column { display: inline-block; vertical-align: top; width: 50%; }
+div.hanging-indent { margin-left: 1.5em; text-indent: -1.5em; }
+ul.task-list { list-style: none; }
+
+/*  CSS Variables */
+:root {
+  --red-banner:    #c0222e;
+  --navy-banner:   #0d2147;
+  --body-bg:       #f9f7f4;
+  --card-bg:       #ffffff;
+  --text-main:     #1a1a2e;
+  --text-muted:    #5a5a72;
+  --accent-gold:   #c8973a;
+  --border:        #e2ddd6;
+  --question-bg:   #fff8f0;
+  --solution-bg:   #f0f4ff;
+  --font-body:     'Source Serif 4', Georgia, serif;
+  --font-ui:       'DM Sans', sans-serif;
+}
+
+/*  Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-main);
+  background-color: var(--body-bg);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; }
+
+/* Headings  */
+h1       { font-size: clamp(1.4rem, 4vw, 2rem); }
+h1.title { font-size: clamp(1.2rem, 4vw, 2rem); }
+h2       { font-size: clamp(1.2rem, 3.5vw, 1.6rem); }
+h3 {
+  font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.9rem; }
+
+/* Site-wide Header Banner  */
+#site-header {
+  background: var(--red-banner);
+  background-image: linear-gradient(135deg, #a81823 0%, #c0222e 50%, #d42f3c 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: clamp(10px, 2.5vw, 16px) clamp(16px, 4vw, 40px);
+  font-family: var(--font-ui);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+#site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,0.04) 8px,
+    rgba(255,255,255,0.04) 16px
+  );
+  pointer-events: none;
+}
+
+#site-header .site-logo {
+  height: clamp(32px, 5vw, 48px);
+  width: auto;
+  /* Invert black SVG paths to white so they show on the red background */
+  filter: brightness(0) invert(1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+#site-header .site-brand {
+  position: relative;
+  line-height: 1.2;
+}
+
+#site-header .site-brand-name {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+#site-header .site-brand-tagline {
+  display: block;
+  font-size: clamp(0.65rem, 1.8vw, 0.78rem);
+  opacity: 0.82;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 2px 0 0;
+}
+
+/* Site-wide Footer Banner */
+#site-footer {
+  background: var(--navy-banner);
+  background-image: linear-gradient(135deg, #091833 0%, #0d2147 60%, #122a5a 100%);
+  color: rgba(255,255,255,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: clamp(12px, 2.5vw, 20px) clamp(16px, 4vw, 40px);
+  font-family: var(--font-ui);
+  font-size: clamp(0.72rem, 1.8vw, 0.82rem);
+  letter-spacing: 0.04em;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+#site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    55deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.025) 10px,
+    rgba(255,255,255,0.025) 20px
+  );
+  pointer-events: none;
+}
+
+#site-footer .site-logo {
+  height: clamp(24px, 3.5vw, 36px);
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#site-footer .footer-copy {
+  position: relative;
+  text-align: center;
+  line-height: 1.6;
+}
+
+#site-footer .footer-copy strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(0.75rem, 2vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Top Red Banner  */
+#top-banner {
+  background: var(--red-banner);
+  background-image: linear-gradient(135deg, #a81823 0%, #c0222e 50%, #d42f3c 100%);
+  color: #fff;
+  text-align: center;
+  padding: clamp(12px, 3vw, 18px) clamp(12px, 4vw, 24px) clamp(10px, 2.5vw, 14px);
+  font-family: var(--font-ui);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+#top-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,0.04) 8px,
+    rgba(255,255,255,0.04) 16px
+  );
+  pointer-events: none;
+}
+
+#top-banner .banner-title {
+  font-size: clamp(0.95rem, 3vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 2px;
+  position: relative;
+}
+
+#top-banner .banner-sub {
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
+  opacity: 0.85;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+  position: relative;
+}
+
+/* Page Title / Header */
+#header {
+  background: var(--card-bg);
+  border-bottom: 3px solid var(--accent-gold);
+  padding: clamp(20px, 4vw, 36px) clamp(16px, 4vw, 24px) clamp(16px, 3vw, 28px);
+  text-align: center;
+  width: 100%;
+}
+
+#header h1.title {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--navy-banner);
+  margin: 0;
+  letter-spacing: -0.01em;
+  word-wrap: break-word;
+}
+
+/* Main Container */
+.main-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px) clamp(12px, 4vw, 24px) clamp(40px, 6vw, 60px);
+  overflow-x: hidden;
+}
+
+/*  Question / Solution Cards  */
+.section {
+  border-radius: 8px;
+  padding: clamp(16px, 3vw, 28px) clamp(14px, 3.5vw, 32px);
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* Question blocks */
+div[id^="question-"] {
+  background: var(--question-bg);
+  border-left: 4px solid var(--red-banner);
+}
+
+div[id^="question-"] h3 {
+  color: var(--red-banner);
+}
+
+/* Solution blocks */
+div[id^="solution"] {
+  background: var(--solution-bg);
+  border-left: 4px solid var(--navy-banner);
+}
+
+div[id^="solution"] h3 {
+  color: var(--navy-banner);
+}
+
+/*  Horizontal Rule  */
+hr {
+  border: none;
+  border-top: 2px dashed var(--border);
+  margin: 8px 0 0;
+}
+
+/*Tables */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 20px 0;
+  border-radius: 6px;
+}
+
+table {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  background: var(--card-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  min-width: 320px;
+}
+
+caption {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  padding: 8px 0 4px;
+  caption-side: top;
+  text-align: left;
+}
+
+thead tr {
+  background: var(--navy-banner);
+  color: #fff;
+}
+
+thead th {
+  padding: 10px 14px;
+  font-weight: 500;
+  text-align: left;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background-color: #f3f5fb; }
+
+tbody tr:last-child {
+  background-color: #e8eaf4;
+  font-weight: 600;
+}
+
+tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+/* Bootstrap table override */
+.table-condensed > tbody > tr > td,
+.table-condensed > thead > tr > th {
+  padding: 9px 14px;
+}
+
+/* Math Scroll Wrappers */
+.math-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 3px;
+  margin: 0.25em 0;
+}
+
+/* MathJax 3 display containers */
+mjx-container[display="true"] {
+  overflow-x: visible !important;
+  max-width: none;
+  display: block;
+}
+
+/* Fallback for .math.display spans */
+.math.display {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 0 6px;
+}
+
+/* Inline Code  */
+code {
+  font-size: 0.88em;
+  color: #c0222e;
+  background-color: rgba(192, 34, 46, 0.07);
+  padding: 1px 5px;
+  border-radius: 3px;
+  word-break: break-word;
+}
+
+pre:not([class]) {
+  background-color: #f4f4f4;
+  border-left: 3px solid var(--accent-gold);
+  padding: 14px 18px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* Ordered Lists */
+ol { padding-left: 1.4em; }
+ol li { margin-bottom: 8px; }
+
+/*  Bottom Navy Banner  */
+#bottom-banner {
+  background: var(--navy-banner);
+  background-image: linear-gradient(135deg, #091833 0%, #0d2147 60%, #122a5a 100%);
+  color: rgba(255,255,255,0.88);
+  text-align: center;
+  padding: clamp(14px, 3vw, 22px) clamp(12px, 4vw, 24px);
+  font-family: var(--font-ui);
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  letter-spacing: 0.04em;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+#bottom-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    55deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.025) 10px,
+    rgba(255,255,255,0.025) 20px
+  );
+  pointer-events: none;
+}
+
+#bottom-banner p {
+  margin: 4px 0;
+  position: relative;
+  word-wrap: break-word;
+}
+
+#bottom-banner .footer-title {
+  font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/*  Responsive Tweaks  */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .section { padding: 16px 14px; }
+  #header h1.title { font-size: 1.2rem; }
+  thead th, tbody td { padding: 7px 10px; font-size: 0.82rem; }
+}
+
+@media (max-width: 400px) {
+  body { font-size: 14px; }
+  .section { padding: 12px 10px; }
+}
